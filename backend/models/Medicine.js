@@ -8,7 +8,8 @@ const medicineSchema = new mongoose.Schema({
   price: { type: Number, required: true },
   manufacturer: { type: String, required: true },
   stock: { type: Number, default: 100 },
-  image: { type: String, default: 'https://via.placeholder.com/300x200?text=Medicine' },
+  image: { type: String, default: 'https://cdn-icons-png.flaticon.com/512/4320/4320371.png' },
+  image_url: { type: String }, // For persistent storage URL
   discount: { type: Number, default: 0 } // percentage
 }, { timestamps: true });
 

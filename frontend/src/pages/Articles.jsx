@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../lib/api';
 import { Search, Bookmark, ChevronRight, BookOpen, Sparkles, ArrowRight, Clock, Eye, Heart, Flame, Leaf, Brain, Moon, Dumbbell } from 'lucide-react';
 import WellnessModal from '../components/WellnessModal';
 
@@ -43,7 +43,7 @@ export default function Articles() {
         ...(category && category !== 'All' && { category }),
         ...(search && { search })
       });
-      const res = await axios.get(url);
+      const res = await api.get(url);
       setArticles(res.data);
     } catch (err) {
       console.error(err);

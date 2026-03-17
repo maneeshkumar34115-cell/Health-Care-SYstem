@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../lib/api';
 import { Star, Clock, MapPin, Search } from 'lucide-react';
 
 export default function DoctorListing() {
@@ -22,7 +22,7 @@ export default function DoctorListing() {
       const url = category 
         ? `/api/doctors?category=${encodeURIComponent(category)}`
         : `/api/doctors`;
-      const res = await axios.get(url);
+      const res = await api.get(url);
       setDoctors(res.data);
     } catch (err) {
       console.error(err);

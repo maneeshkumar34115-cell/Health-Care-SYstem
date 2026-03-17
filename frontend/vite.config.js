@@ -9,10 +9,20 @@ export default defineConfig({
       '/api': {
         target: 'http://localhost:5000',
         changeOrigin: true,
+        secure: false,
+        configure: (proxy) => {
+          proxy.on('error', (err) => {
+            console.warn('⚠️ [Vite Proxy] Backend unreachable:', err.message);
+          });
+          proxy.on('proxyReq', (_proxyReq, req) => {
+            console.log(`→ [Proxy] ${req.method} ${req.url}`);
+          });
+        },
       },
       '/public': {
         target: 'http://localhost:5000',
         changeOrigin: true,
+        secure: false,
       }
     }
   }

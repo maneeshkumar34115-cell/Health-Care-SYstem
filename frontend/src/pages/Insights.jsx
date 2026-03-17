@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../lib/api';
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
   ResponsiveContainer, BarChart, Bar, AreaChart, Area
@@ -31,8 +31,8 @@ export default function Insights() {
     try {
       setLoading(true);
       const [insRes, trendRes] = await Promise.all([
-        axios.get('/api/insights', { withCredentials: true }),
-        axios.get('/api/insights/trends', { withCredentials: true })
+        api.get('/api/insights', { withCredentials: true }),
+        api.get('/api/insights/trends', { withCredentials: true })
       ]);
       setInsights(insRes.data);
       setTrends(trendRes.data);
@@ -47,7 +47,7 @@ export default function Insights() {
     e.preventDefault();
     setSaving(true);
     try {
-      await axios.post('/api/insights', {
+      await api.post('/api/insights', {
         sleep_hours: Number(formData.sleep_hours),
         stress_level: formData.stress_level,
         activity_minutes: Number(formData.activity_minutes),

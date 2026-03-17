@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import axios from 'axios';
+import axios from 'axios'; // Uses separate AI service (port 8000), not main API
 import { Send, User, Bot, AlertTriangle, ChevronRight, Activity, Zap, ShieldAlert, Thermometer, Clock, ActivitySquare, Stethoscope, Pill } from 'lucide-react';
 import { Link } from 'react-router-dom';
 

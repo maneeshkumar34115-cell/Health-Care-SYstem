@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../lib/api';
 import { Calendar, Clock, Video, FileText, CheckCircle2, ChevronRight, Activity, MapPin, UserPlus, X, Bell } from 'lucide-react';
 
 const DOCTORS_LIST = [
@@ -156,7 +156,7 @@ export default function Appointments() {
 
     // POST Reminder directly to the backend Reminders API
     try {
-      await axios.post('/api/reminders', {
+      await api.post('/api/reminders', {
         title: `Appointment: ${selectedDoctor.name}`,
         type: 'Appointment',
         time: formData.time, // Usually reminders just take a time string right now
