@@ -26,7 +26,7 @@ export default function Reminders() {
 
   const fetchReminders = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/reminders', { withCredentials: true });
+      const res = await axios.get('/api/reminders', { withCredentials: true });
       // Sort to put appointments from latest bookings at the top
       const sorted = res.data.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
       setReminders(sorted);
@@ -40,7 +40,7 @@ export default function Reminders() {
   const handleAdd = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('http://localhost:5000/api/reminders', formData, { withCredentials: true });
+      await axios.post('/api/reminders', formData, { withCredentials: true });
       fetchReminders();
       setIsAdding(false);
       setFormData({ title: '', type: 'Medicine', time: '', frequency: 'Daily' });
@@ -51,7 +51,7 @@ export default function Reminders() {
 
   const toggleActive = async (id, currentStatus) => {
     try {
-      await axios.put(`http://localhost:5000/api/reminders/${id}`, { is_active: !currentStatus }, { withCredentials: true });
+      await axios.put(`/api/reminders/${id}`, { is_active: !currentStatus }, { withCredentials: true });
       fetchReminders();
     } catch (err) {
       console.error(err);
@@ -60,7 +60,7 @@ export default function Reminders() {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:5000/api/reminders/${id}`, { withCredentials: true });
+      await axios.delete(`/api/reminders/${id}`, { withCredentials: true });
       fetchReminders();
     } catch (err) {
       console.error(err);

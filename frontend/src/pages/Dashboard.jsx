@@ -14,7 +14,7 @@ export default function Dashboard() {
         <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
           <div className="flex-1">
             <h1 className="text-3xl md:text-4xl font-bold mb-2 tracking-tight">
-              Good Morning, Rahul! 👋
+              Good Morning! 👋
             </h1>
             <p className="text-teal-50 text-lg flex items-center">
               Your overall health score is 

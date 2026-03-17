@@ -20,8 +20,8 @@ export default function DoctorListing() {
     try {
       setLoading(true);
       const url = category 
-        ? `http://localhost:5000/api/doctors?category=${encodeURIComponent(category)}`
-        : `http://localhost:5000/api/doctors`;
+        ? `/api/doctors?category=${encodeURIComponent(category)}`
+        : `/api/doctors`;
       const res = await axios.get(url);
       setDoctors(res.data);
     } catch (err) {

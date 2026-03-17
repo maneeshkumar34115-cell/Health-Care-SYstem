@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import { Home, Stethoscope, Search, Calendar, Bell, Menu, User, Settings, Pill, Activity, BookOpen, MessageSquare } from 'lucide-react';
+import { Home, Stethoscope, Search, Calendar, Bell, Menu, User, Settings, Pill, Activity, BookOpen, MessageSquare, TestTubes } from 'lucide-react';
 import { useState } from 'react';
 
 export default function Layout() {
@@ -21,6 +21,7 @@ export default function Layout() {
           <NavItem to="/find-doctors" icon={<Search className="w-5 h-5" />} label="Find Doctors" />
           <NavItem to="/appointments" icon={<Calendar className="w-5 h-5" />} label="Appointments" />
           <NavItem to="/medicines" icon={<Pill className="w-5 h-5" />} label="Medicines" />
+          <NavItem to="/lab-tests" icon={<TestTubes className="w-5 h-5" />} label="Lab Tests" />
           <NavItem to="/insights" icon={<Activity className="w-5 h-5" />} label="Health Insights" />
           <NavItem to="/articles" icon={<BookOpen className="w-5 h-5" />} label="Articles" />
           <NavItem to="/chat" icon={<MessageSquare className="w-5 h-5" />} label="AI Assistant" />

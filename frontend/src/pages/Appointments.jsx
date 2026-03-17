@@ -156,7 +156,7 @@ export default function Appointments() {
 
     // POST Reminder directly to the backend Reminders API
     try {
-      await axios.post('http://localhost:5000/api/reminders', {
+      await axios.post('/api/reminders', {
         title: `Appointment: ${selectedDoctor.name}`,
         type: 'Appointment',
         time: formData.time, // Usually reminders just take a time string right now

@@ -1,3 +1,8 @@
+const express = require('express');
+const Medicine = require('../models/Medicine');
+
+const router = express.Router();
+
 // Force reseed endpoint for manual triggering
 router.post('/force-seed', async (req, res) => {
   try {
@@ -20,10 +25,6 @@ router.post('/force-seed', async (req, res) => {
     res.status(500).json({ error: 'Failed to reseed medicines', details: error.message });
   }
 });
-const express = require('express');
-const Medicine = require('../models/Medicine');
-
-const router = express.Router();
 
 // GET /api/medicines - fetch all medicines
 router.get('/', async (req, res) => {

@@ -4,6 +4,8 @@ const cors = require('cors');
 const mongoose = require('mongoose');
 const cookieParser = require('cookie-parser');
 
+const path = require('path');
+
 dotenv.config();
 
 const app = express();
@@ -11,6 +13,9 @@ const app = express();
 app.use(express.json());
 app.use(cors({ origin: true, credentials: true }));
 app.use(cookieParser());
+
+// Serve static files from the public directory
+app.use('/public', express.static(path.join(__dirname, 'public')));
 
 const authRoutes = require('./routes/auth');
 app.use('/api/auth', authRoutes);

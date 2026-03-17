@@ -15,6 +15,7 @@ import Insights from './pages/Insights';
 import Profile from './pages/Profile';
 import Appointments from './pages/Appointments';
 import Settings from './pages/Settings';
+import LabTests from './pages/LabTests';
 
 function App() {
   return (
@@ -34,6 +35,7 @@ function App() {
               <Route path="chat" element={<AiChatAssistant />} />
               <Route path="articles" element={<Articles />} />
               <Route path="medicines" element={<Medicines />} />
+              <Route path="lab-tests" element={<LabTests />} />
               <Route path="reminders" element={<Reminders />} />
               <Route path="insights" element={<Insights />} />
               <Route path="profile" element={<Profile />} />

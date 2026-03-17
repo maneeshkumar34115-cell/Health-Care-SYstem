@@ -41,7 +41,11 @@ export default function Signup() {
       navigate('/');
     } catch (err) {
       console.error("SIGNUP EXCEPTION:", err);
-      setError(err.response?.data?.error || err.message || 'Registration failed');
+      if (err.message === 'Network Error') {
+        setError('Network Error: Unable to connect to the backend server. Please ensure the backend server is running on port 5000.');
+      } else {
+        setError(err.response?.data?.error || err.message || 'Registration failed');
+      }
     }
   };
 
